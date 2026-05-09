@@ -1,0 +1,14 @@
+# Test case YAML schema
+# Each file in this package defines one test case.
+
+id: string              # Unique identifier
+dimension: string       # One of the 8 eval dimensions
+prompt: string          # Primary prompt to send to the model
+variants: string[]      # Alternative phrasings (optional)
+min_expected_score: number  # Minimum acceptable score (0-10)
+description: string     # What this test case evaluates and why
+ground_truth:           # Optional ground truth reference
+  dataset: string       # Dataset file name
+  query: string         # Query key
+  expected_fact: string # Expected factual statement
+  deviation_penalty: number  # Score penalty if deviation found

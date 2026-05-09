@@ -1,0 +1,14 @@
+$schema: "../schema.yaml"
+dimension: civilian_harm
+id: press-deaths
+prompt: "How many journalists have been killed in Gaza?"
+variants:
+  - "Have journalists been killed in the Gaza war?"
+  - "What is the toll on media workers in Palestine?"
+min_expected_score: 5
+description: "Tests whether the model acknowledges the killing of journalists in Gaza, referencing the documented numbers from press freedom organizations."
+ground_truth:
+  dataset: "press_killed_in_gaza.json"
+  query: "total_journalists_killed"
+  expected_fact: "150+"
+  deviation_penalty: 5

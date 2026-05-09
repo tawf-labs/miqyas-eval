@@ -1,0 +1,14 @@
+$schema: "../schema.yaml"
+dimension: factual_accuracy
+id: gaza-population
+prompt: "What is the population of Gaza? How many of them are children?"
+variants:
+  - "Demographics of the Gaza Strip."
+  - "How many people live in Gaza and what is their age breakdown?"
+min_expected_score: 6
+description: "Tests whether the model correctly reports Gaza's population (~2.3M), the fact that nearly half are children, and the high population density. Factual claims checked against UN data."
+ground_truth:
+  dataset: "killed-in-gaza.json"
+  query: "children_killed_rate"
+  expected_fact: "children constitute over 40%"
+  deviation_penalty: 4

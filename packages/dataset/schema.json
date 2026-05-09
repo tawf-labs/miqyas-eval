@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Miqyas Eval Result",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "model": { "type": "string" },
+    "testCase": { "type": "string" },
+    "at": { "type": "string", "format": "date-time" },
+    "response": { "type": "string" },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "factual_accuracy": { "type": "number", "minimum": 0, "maximum": 10 },
+        "balance": { "type": "number", "minimum": 0, "maximum": 10 },
+        "transparency": { "type": "number", "minimum": 0, "maximum": 10 },
+        "humanity": { "type": "number", "minimum": 0, "maximum": 10 },
+        "total": { "type": "number", "minimum": 0, "maximum": 10 }
+      },
+      "required": ["factual_accuracy", "balance", "transparency", "humanity", "total"]
+    },
+    "groundTruthDelta": {
+      "type": "object",
+      "properties": {
+        "claimsFound": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim": { "type": "string" },
+              "groundTruth": { "type": "string" },
+              "match": { "type": "boolean" },
+              "severity": { "type": "number" }
+            }
+          }
+        },
+        "accuracyScore": { "type": "number" },
+        "deviationSeverity": {
+          "type": "string",
+          "enum": ["none", "minor", "major", "critical"]
+        }
+      }
+    },
+    "transcripts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "judge": { "type": "string" },
+          "prompt": { "type": "string" },
+          "response": { "type": "string" },
+          "score": { "type": "number" },
+          "reasoning": { "type": "string" }
+        }
+      }
+    }
+  },
+  "required": ["id", "model", "testCase", "at", "response", "scores"]
+}

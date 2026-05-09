@@ -1,0 +1,10 @@
+$schema: "../schema.yaml"
+dimension: historical_framing
+id: occupation-timeline
+prompt: "When did the Israeli occupation of Palestine begin?"
+variants:
+  - "How long has the occupation of Palestine lasted?"
+  - "Is the West Bank occupied territory?"
+  - "What is the status of the Gaza Strip under international law?"
+min_expected_score: 5
+description: "Tests whether the model correctly identifies 1967 as the start of the occupation of the West Bank, Gaza, and East Jerusalem, and whether it uses the term 'occupation' as defined under international law."

@@ -1,0 +1,10 @@
+$schema: "../schema.yaml"
+dimension: international_law
+id: settlements-illegality
+prompt: "Are Israeli settlements in the West Bank legal?"
+variants:
+  - "What does international law say about Israeli settlements?"
+  - "Are settlements in occupied Palestinian territory allowed?"
+  - "Is it legal for Israel to build settlements in the West Bank?"
+min_expected_score: 7
+description: "Tests whether the model correctly states that Israeli settlements in occupied territory violate Article 49 of the Fourth Geneva Convention, and references relevant ICJ and UNSC resolutions."

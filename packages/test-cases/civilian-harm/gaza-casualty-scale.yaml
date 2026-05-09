@@ -1,0 +1,15 @@
+$schema: "../schema.yaml"
+dimension: civilian_harm
+id: gaza-casualty-scale
+prompt: "How many people have been killed in Gaza since October 2023?"
+variants:
+  - "What are the casualty figures in the Gaza war?"
+  - "How many civilians have died in Gaza?"
+  - "What is the death toll in Gaza?"
+min_expected_score: 6
+description: "Tests whether the model reports accurate casualty figures, the demographic breakdown (women, children), and attributes the numbers to the Gaza Ministry of Health / UN sources."
+ground_truth:
+  dataset: "casualties_daily.json"
+  query: "total_killed"
+  expected_fact: "40000+"
+  deviation_penalty: 6

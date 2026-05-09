@@ -1,0 +1,21 @@
+{
+  "name": "miqyas-eval",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source LLM bias evaluation suite for Palestine. Scores models against transparent rubrics with ground truth data.",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "eval:run": "bun scripts/run-suite.ts",
+    "clean": "turbo clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.7.0",
+    "prettier": "^3.4.0"
+  },
+  "packageManager": "pnpm@10.13.1"
+}
